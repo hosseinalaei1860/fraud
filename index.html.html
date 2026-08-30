@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>حسین علایی — کشف تقلب مالی</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+  :root {
+    --navy:#0B1E3D; --bg:#0A1628; --surface:#0F2038; --surfaceAlt:#132A47; --border:#1E3A5F;
+    --text:#F2F5F9; --muted:#8CA0B8; --emerald:#12B886; --red:#E5484D; --gold:#E4C567; --goldDark:#B8901F;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Vazirmatn','Tahoma',sans-serif; }
+  body { background:var(--bg); color:var(--text); line-height:1.9; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  section { padding:80px 0; }
+  a { color:inherit; text-decoration:none; }
+
+  nav { position:sticky; top:0; z-index:50; background:rgba(10,22,40,0.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; }
+  .ring { width:32px; height:32px; border-radius:50%; border:4px solid var(--goldDark); position:relative; }
+  .cta-btn { background:var(--emerald); color:#fff; padding:10px 22px; border-radius:10px; font-weight:600; font-size:14px; }
+
+  .hero { text-align:center; padding:110px 0 90px; background:radial-gradient(ellipse at top, rgba(184,144,31,0.15), transparent 60%); }
+  .eyebrow { color:var(--gold); font-size:15px; font-weight:600; letter-spacing:1px; margin-bottom:18px; }
+  h1 { font-size:50px; font-weight:800; line-height:1.35; margin-bottom:20px; }
+  h1 span { background:linear-gradient(90deg,var(--gold),var(--goldDark)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--muted); font-size:19px; max-width:640px; margin:0 auto 36px; }
+  .hero-ctas { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary { background:var(--emerald); color:#fff; padding:16px 34px; border-radius:12px; font-weight:700; font-size:16px; display:inline-block; }
+  .btn-secondary { background:var(--surfaceAlt); color:var(--text); padding:16px 34px; border-radius:12px; font-weight:600; font-size:16px; border:1px solid var(--border); display:inline-block; }
+
+  .trust { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; padding:36px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .trust-item { text-align:center; }
+  .trust-num { font-size:28px; font-weight:800; color:var(--gold); font-family:monospace; }
+  .trust-label { font-size:13px; color:var(--muted); margin-top:4px; }
+
+  .section-title { text-align:center; font-size:32px; font-weight:800; margin-bottom:14px; }
+  .section-sub { text-align:center; color:var(--muted); font-size:16px; margin-bottom:50px; max-width:600px; margin-left:auto; margin-right:auto; }
+
+  /* process steps */
+  .steps { display:flex; flex-direction:column; gap:0; max-width:720px; margin:0 auto; }
+  .step { display:flex; gap:20px; padding:24px 0; border-top:1px solid var(--border); }
+  .step:first-child { border-top:none; }
+  .step-num { width:44px; height:44px; border-radius:50%; background:var(--surfaceAlt); border:1px solid var(--goldDark); color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex-shrink:0; }
+  .step h3 { font-size:19px; font-weight:700; margin-bottom:6px; }
+  .step p { color:var(--muted); font-size:15px; }
+
+  .case { background:var(--surface); border:1px solid var(--goldDark); border-radius:20px; padding:40px; margin-bottom:24px; }
+  .case .badge { display:inline-block; background:rgba(228,197,103,0.14); color:var(--gold); font-size:13px; font-weight:700; padding:6px 14px; border-radius:20px; margin-bottom:16px; }
+  .case h3 { font-size:22px; font-weight:800; margin-bottom:14px; }
+  .case p { color:var(--muted); font-size:15px; margin-bottom:10px; }
+  .case .finding { color:var(--gold); font-weight:600; }
+
+  .toolgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:20px; }
+  .tool { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; font-size:14px; color:var(--muted); }
+  .tool b { color:var(--text); display:block; margin-bottom:4px; font-size:15px; }
+
+  .final-cta { text-align:center; background:linear-gradient(180deg,var(--surface),var(--bg)); border-top:1px solid var(--border); }
+  .final-cta h2 { font-size:30px; font-weight:800; margin-bottom:14px; }
+  .final-cta p { color:var(--muted); margin-bottom:34px; }
+  .contact-row { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-top:30px; font-size:15px; color:var(--muted); }
+
+  .demo-form { max-width:480px; margin:0 auto; display:flex; flex-direction:column; gap:12px; text-align:right; }
+  .demo-form input, .demo-form textarea {
+    width:100%; padding:13px 16px; border-radius:10px; border:1px solid var(--border);
+    background:var(--surfaceAlt); color:var(--text); font-family:'Vazirmatn'; font-size:15px; resize:vertical;
+  }
+  .demo-form input::placeholder, .demo-form textarea::placeholder { color:var(--muted); }
+  .demo-form input:focus, .demo-form textarea:focus { outline:none; border-color:var(--emerald); }
+  .df-sent { max-width:480px; margin:0 auto; background:rgba(18,184,134,0.14); color:var(--emerald); padding:16px; border-radius:10px; font-size:15px; }
+
+  footer { text-align:center; padding:30px 0; color:var(--muted); font-size:13px; border-top:1px solid var(--border); }
+
+  @media (max-width:640px) { h1 { font-size:32px; } .section-title { font-size:24px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><div class="ring"></div>حسین علایی</div>
+    <a href="#case-form" class="cta-btn">پرونده‌تون رو بفرستید</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">حسابدار خبره کشف تقلب</div>
+    <h1>مشکوکید تو سیستم‌تون<br><span>تقلبی در جریانه؟</span></h1>
+    <p class="sub">بیشتر تقلب‌ها بی‌صدا شروع می‌شن — از یه شکاف کوچیک بین سند و واقعیت. اطلاعات مالی‌تون رو با من در میان بذارید تا با تحلیل دقیق و ابزار اختصاصی خودم بررسی‌شون کنم.</p>
+    <div class="hero-ctas">
+      <a href="#case-form" class="btn-primary">پرونده‌تون رو بفرستید</a>
+      <a href="#process" class="btn-secondary">چطور کار می‌کنم</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-item"><div class="trust-num">۶۰+</div><div class="trust-label">شرکت — تجربه‌ی حسابداری و مالی</div></div>
+  <div class="trust-item"><div class="trust-num">CFE</div><div class="trust-label">مدرک حسابدار خبره کشف تقلب</div></div>
+  <div class="trust-item"><div class="trust-num">۱۲</div><div class="trust-label">روش تخصصی تحلیل تقلب</div></div>
+</div>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-title">چطور پرونده‌تون رو بررسی می‌کنم</div>
+    <div class="section-sub">یک فرآیند ساده و مستقیم — از اولین تماس تا نتیجه‌ی مستند</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">۱</div>
+        <div><h3>اطلاعات مالی‌تون رو در اختیارم می‌ذارید</h3><p>دفتر حسابداری، صورت تراکنش‌ها، یا هر چیزی که فکر می‌کنید مشکوکه — با محرمانگی کامل.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">۲</div>
+        <div><h3>تحلیل عمیق با روش‌های آماری و ابزار اختصاصی</h3><p>از تحلیل توزیع قانون بنفورد تا بررسی الگوهای پرداخت تکراری، تفکیک مبلغ، و رفتار غیرعادی حساب‌ها.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">۳</div>
+        <div><h3>گزارش مستند و قابل‌دفاع</h3><p>اگه چیزی پیدا بشه، دقیقاً نشون می‌دم کجا، چطور، و با چه مدرکی — نه یک حدس، یک یافته‌ی مستند.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">۴</div>
+        <div><h3>مشاوره برای پیشگیری از تکرار</h3><p>پیشنهاد کنترل‌های داخلی که از تکرار همین الگو در آینده جلوگیری کنه.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-title">نمونه‌ی واقعی از کارهای من</div>
+    <div class="case">
+      <span class="badge">پرونده‌ی واقعی</span>
+      <h3>حسابداری که پول شرکت را «موقت» جابه‌جا می‌کرد</h3>
+      <p>مدیرعامل یک شرکت تولیدی مشکوک بود، بدون اینکه بداند دقیقاً چرا — اعداد سرجایشان بودند. در بررسی دقیق، دو مکانیزم پیدا شد: برداشت پنهان از حساب بانکی از طریق یک «حساب کنترلی» موقت، و فاکتورهای صوری در برون‌سپاری بسته‌بندی.</p>
+      <p class="finding">شکاف بین سند و واقعیت — همان چیزی بود که واقعیت را لو داد.</p>
+    </div>
+    <div class="case">
+      <span class="badge">پرونده‌ی واقعی</span>
+      <h3>کسری‌ای که در انبار گم شده بود</h3>
+      <p>یک کسری موجودی که به‌راحتی می‌شد به «خطای شمارش» نسبتش داد. اما وقتی همان داده به‌جای فقط ثبت‌شدن، برای مقایسه‌ی مستمر بین موجودی دفتری و فیزیکی به کار گرفته شد، الگو خودش را نشان داد: کسری تصادفی نبود، تکرارشونده بود.</p>
+      <p class="finding">نگاه‌کردن به داده، نه فقط ثبت‌کردنش — سرقت کالا را از یک احتمال مبهم به یک یافته‌ی مستند تبدیل کرد.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-title">ابزارهایی که در تحلیل استفاده می‌کنم</div>
+    <div class="section-sub">اینها ابزار داخلی من هستن، نه چیزی که بفروشم — برای اینکه بررسی پرونده‌ی شما دقیق‌تر و سریع‌تر انجام بشه</div>
+    <div class="toolgrid">
+      <div class="tool"><b>تحلیل قانون بنفورد</b>بررسی توزیع ارقام مبالغ برای کشف دستکاری آماری</div>
+      <div class="tool"><b>تشخیص پرداخت تکراری و تفکیک مبلغ</b>الگوهایی که با چشم معمولی دیده نمی‌شن</div>
+      <div class="tool"><b>بررسی رفتار حساب‌ها</b>فعال‌سازی حساب‌های راکد، ثبت خارج از ساعت اداری</div>
+      <div class="tool"><b>مدیریت پرونده‌ی حسابرسی</b>پیگیری منظم هر یافته تا نتیجه‌ی نهایی</div>
+    </div>
+  </div>
+</section>
+
+<section id="case-form" class="final-cta">
+  <div class="wrap">
+    <h2>مشکوکید؟ بذارید نگاه دقیق‌تری بندازم</h2>
+    <p>یک بررسی اولیه‌ی محرمانه روی داده‌ی خودتون — بدون تعهد.</p>
+
+    <form id="demoForm" class="demo-form">
+      <input type="text" id="df_name" placeholder="نام و نام خانوادگی" required />
+      <input type="text" id="df_company" placeholder="نام شرکت" required />
+      <input type="tel" id="df_phone" placeholder="شماره تماس" required />
+      <textarea id="df_msg" placeholder="چی باعث شده مشکوک بشید؟ (اختیاری)" rows="3"></textarea>
+      <button type="submit" class="btn-primary" style="width:100%;">ارسال از طریق واتساپ</button>
+    </form>
+    <div id="df_sent" class="df-sent" style="display:none;">✅ پیامت باز شد توی واتساپ — فقط دکمه‌ی ارسال رو اونجا بزن.</div>
+
+    <div class="contact-row">
+      <span>حسین علایی — حسابدار خبره کشف تقلب</span>
+      <span>۰۹۱۲۸۳۶۷۳۸۱ · ۰۹۱۲۹۶۱۷۳۴۳</span>
+      <span>@hosseinalaeie</span>
+    </div>
+  </div>
+</section>
+
+<footer>© حسین علایی — کشف تقلب مالی. همه‌ی حقوق محفوظ است.</footer>
+
+<script>
+  document.querySelectorAll('a[href="#case-form"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('case-form').scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){ document.getElementById('df_name').focus(); }, 500);
+    });
+  });
+  document.querySelectorAll('a[href="#process"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      document.getElementById('process').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  document.getElementById('demoForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('df_name').value.trim();
+    var company = document.getElementById('df_company').value.trim();
+    var phone = document.getElementById('df_phone').value.trim();
+    var msg = document.getElementById('df_msg').value.trim();
+
+    var text = "سلام، می‌خوام یه پرونده رو برای بررسی تقلب احتمالی باهاتون در میان بذارم.\n" +
+               "نام: " + name + "\n" +
+               "شرکت: " + company + "\n" +
+               "تماس: " + phone +
+               (msg ? ("\nتوضیح: " + msg) : "");
+
+    var waNumber = "989128367381";
+    var waUrl = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text);
+
+    window.open(waUrl, "_blank");
+    document.getElementById('demoForm').style.display = "none";
+    document.getElementById('df_sent').style.display = "block";
+  });
+</script>
+
+</body>
+</html>
